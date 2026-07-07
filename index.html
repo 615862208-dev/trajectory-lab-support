@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="专业弹道计算系统 - 高精度外弹道解算与瞄准镜适配工具，官方技术支持网站">
+  <meta name="keywords" content="弹道计算,瞄准镜,弹道解算,MOA,密位,射击计算器">
+  <title>专业弹道计算系统 - 技术支持</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">&#8986;</span>
+        <span class="logo-text">弹道计算系统</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">首页</a>
+        <a href="#features" class="nav-link">功能特性</a>
+        <a href="#help" class="nav-link">使用帮助</a>
+        <a href="#support" class="nav-link">技术支持</a>
+        <a href="#download" class="nav-link">下载</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section id="home" class="hero">
+    <canvas id="trajectoryCanvas" class="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">专业弹道解算引擎</div>
+      <h1 class="hero-title">
+        <span class="title-line">精准弹道计算</span>
+        <span class="title-line accent">智能瞄准镜适配</span>
+      </h1>
+      <p class="hero-subtitle">
+        基于 RK4 外弹道模型，整合枪械、子弹、环境与瞄准镜光学参数，<br>
+        联动测距模块自动解算，输出精准瞄准点与修正值
+      </p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下载 App
+        </a>
+        <a href="#features" class="btn btn-outline">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          了解更多
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>向下滚动</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- 功能亮点 -->
+  <section id="features" class="section features-section">
+    <div class="section-header">
+      <span class="section-tag">核心功能</span>
+      <h2 class="section-title">六大核心能力</h2>
+      <p class="section-desc">从参数配置到瞄准点输出，全链路精准弹道解算</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>弹道计算引擎</h3>
+        <p>RK4 四阶龙格-库塔数值积分，G1/G7 空气阻力模型，精确计算弹道下坠、风偏、存速与动能</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>参数配置库</h3>
+        <p>内置枪型/子弹/瞄准镜预设参数库，支持自定义配置，初速、弹道系数、焦距一键匹配</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>测距与环境</h3>
+        <p>激光测距模块联动，自动/手动输入距离，倾斜角补偿，温度/气压/湿度/风速全面采集</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+        </div>
+        <h3>瞄准镜适配</h3>
+        <p>分划可视化显示瞄准点，MOA/密位双制式修正值，瞄准镜焦距自动匹配与校准</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>弹道曲线</h3>
+        <p>距离-下坠/风偏/速度曲线可视化，超音速临界点标注，多距离弹道对比分析</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        </div>
+        <h3>方案管理</h3>
+        <p>枪械-子弹-瞄准镜方案保存与快速切换，历史解算记录查询，一键回载参数重新计算</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能详细介绍 -->
+  <section class="section detail-section">
+    <div class="section-header">
+      <span class="section-tag">技术亮点</span>
+      <h2 class="section-title">严谨外弹道学，精准到每一发</h2>
+    </div>
+    <div class="detail-cards">
+      <div class="detail-card">
+        <div class="detail-visual">
+          <canvas id="trajectoryDemo1" class="demo-canvas" width="400" height="280"></canvas>
+        </div>
+        <div class="detail-info">
+          <h3>RK4 数值积分引擎</h3>
+          <p>采用四阶龙格-库塔法进行弹道数值积分，时间步长 0.001 秒，精度 ≤ 0.1 cm @ 1000m。支持 G1（平底弹头）和 G7（船尾弹头）两种空气阻力模型，覆盖超音速至亚音速全速度段。</p>
+          <ul class="detail-list">
+            <li>空气密度修正（温度/气压/湿度/海拔）</li>
+            <li>科里奥利力修正（长距离可选）</li>
+            <li>倾斜角水平距离补偿</li>
+          </ul>
+        </div>
+      </div>
+      <div class="detail-card reverse">
+        <div class="detail-visual">
+          <canvas id="trajectoryDemo2" class="demo-canvas" width="400" height="280"></canvas>
+        </div>
+        <div class="detail-info">
+          <h3>瞄准镜光学适配</h3>
+          <p>结合物镜组合焦距与射击距离自动匹配，消除光学偏差。支持 MOA 和密位 (MRAD) 双制式输出，分划瞄准点可视化标注，直接显示瞄准镜调节 Clicks 数。</p>
+          <ul class="detail-list">
+            <li>FFP/SFP 焦平面兼容</li>
+            <li>焦距不匹配自动告警</li>
+            <li>分划模拟显示 + 瞄准点标注</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用帮助 -->
+  <section id="help" class="section help-section">
+    <div class="section-header">
+      <span class="section-tag">快速入门</span>
+      <h2 class="section-title">使用帮助</h2>
+    </div>
+    <div class="help-content">
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>参数配置</h3>
+            <p>选择枪型、子弹、瞄准镜预设参数，或手动输入自定义配置。枪型决定初速与归零距离，子弹决定弹道系数与阻力模型，瞄准镜决定输出格式。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>测距与环境录入</h3>
+            <p>输入目标距离（支持激光测距模块自动录入），设置倾斜角。录入温度、气压、湿度、海拔、风速风向等实时环境数据，可一键选择环境预设。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>弹道解算</h3>
+            <p>点击"开始计算"，系统自动校验参数完整性，执行 RK4 弹道解算。输出下坠量、风偏量、飞行时间、存速、动能等六项关键指标。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>瞄准点输出</h3>
+            <p>查看分划瞄准点可视化显示，获取 MOA/密位修正值及瞄准镜 Clicks 调节数。数据同步推送至显示屏，实现"算完即显示"。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">05</div>
+          <div class="step-content">
+            <h3>保存与复用</h3>
+            <p>将当前配置保存为方案，下次一键调用。历史解算记录自动保存，支持回载参数重新计算，形成完整闭环。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <h3 class="faq-title">常见问题</h3>
+        <div class="faq-categories" id="faqCategories">
+          <button class="faq-cat active" data-cat="all">全部</button>
+          <button class="faq-cat" data-cat="calc">弹道计算</button>
+          <button class="faq-cat" data-cat="config">参数配置</button>
+          <button class="faq-cat" data-cat="range">测距连接</button>
+          <button class="faq-cat" data-cat="scope">瞄准镜</button>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术支持 -->
+  <section id="support" class="section support-section">
+    <div class="section-header">
+      <span class="section-tag">联系我们</span>
+      <h2 class="section-title">技术支持</h2>
+    </div>
+    <div class="support-content">
+      <div class="support-form-card">
+        <h3>提交支持请求</h3>
+        <form class="support-form" id="supportForm">
+          <div class="form-group">
+            <label for="name">姓名</label>
+            <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+          </div>
+          <div class="form-group">
+            <label for="email">邮箱</label>
+            <input type="email" id="email" name="email" placeholder="请输入您的邮箱地址" required>
+          </div>
+          <div class="form-group">
+            <label for="category">问题类型</label>
+            <select id="category" name="category" required>
+              <option value="">请选择问题类型</option>
+              <option value="calc">弹道计算问题</option>
+              <option value="config">参数配置问题</option>
+              <option value="range">测距连接问题</option>
+              <option value="scope">瞄准镜适配问题</option>
+              <option value="other">其他问题</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">问题描述</label>
+            <textarea id="message" name="message" rows="4" placeholder="请详细描述您遇到的问题..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            提交请求
+          </button>
+        </form>
+      </div>
+      <div class="support-contact">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h4>邮箱</h4>
+          <p>615862208@qq.com</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h4>技术支持热线</h4>
+          <p>400-888-XXXX</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>工作时间</h4>
+          <p>周一至周五 9:00-18:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载页 -->
+  <section id="download" class="section download-section">
+    <div class="section-header">
+      <span class="section-tag">获取 App</span>
+      <h2 class="section-title">下载专业弹道计算系统</h2>
+    </div>
+    <div class="download-content">
+      <div class="download-card">
+        <div class="download-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>iOS 版本</h3>
+        <p class="download-version">版本 1.0.0 · 2026年6月</p>
+        <a href="#" class="btn btn-primary btn-lg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          App Store 下载
+        </a>
+        <p class="download-note">适用于 iOS 16.0 及以上版本</p>
+      </div>
+
+      <div class="changelog">
+        <h3>更新日志</h3>
+        <div class="changelog-list">
+          <div class="changelog-item">
+            <div class="changelog-version">
+              <span class="version-badge">v1.0.0</span>
+              <span class="version-date">2026-06-22</span>
+            </div>
+            <ul>
+              <li>首次正式发布</li>
+              <li>RK4 四阶龙格-库塔弹道计算引擎</li>
+              <li>G1/G7 双阻力模型支持</li>
+              <li>枪型/子弹/瞄准镜预设参数库</li>
+              <li>激光测距模块联动</li>
+              <li>环境参数全面采集（温/湿/压/风/海拔）</li>
+              <li>科里奥利力修正</li>
+              <li>分划瞄准点可视化</li>
+              <li>MOA/密位双制式输出</li>
+              <li>弹道曲线图表</li>
+              <li>方案保存与历史记录</li>
+              <li>显示屏大字输出模式</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="logo-icon">&#8986;</span>
+        <span class="logo-text">专业弹道计算系统</span>
+        <p>高精度外弹道解算与瞄准镜适配工具</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>产品</h4>
+          <a href="#features">功能特性</a>
+          <a href="#download">下载</a>
+        </div>
+        <div class="footer-col">
+          <h4>支持</h4>
+          <a href="#help">使用帮助</a>
+          <a href="#support">技术支持</a>
+        </div>
+        <div class="footer-col">
+          <h4>关于</h4>
+          <a href="#download">更新日志</a>
+          <a href="#support">联系我们</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 专业弹道计算系统. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/trajectory.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
